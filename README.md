@@ -62,7 +62,7 @@ Every verdict is **deterministic** — no model call, no network, no token cost.
 
 | | |
 |---|---|
-| **DSH** | `>=0.2.0-rc.1 <0.3.0-0 || >=0.2.1-rc.1 <0.3.0-0` |
+| **DSH** | `>=0.2.0-rc.1 <0.3.0-0 || >=0.2.1-rc.1 <0.3.0-0 || >=0.3.0-rc.2 <0.4.0-0` |
 | **Node** | `^22.19.0 || >=24.0.0` |
 | **Python** | 3.9+ — needed only for PDF layout detection and `pdf_markdown` |
 | **PyMuPDF** | `pip install -U pymupdf pymupdf4llm` — **optional**; see [license](#license) |

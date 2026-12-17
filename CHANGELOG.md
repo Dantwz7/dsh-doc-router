@@ -5,6 +5,26 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.4] — 2026-12-16
+
+A compatibility release for DSH 0.3.0-rc.2. **No plugin code or routing verdict changed.**
+
+DSH 0.3.0-rc.2 reads `engines.dsh` exclusively and refuses a plugin whose range
+does not include it. The previous range ended at `<0.3.0-0`, so 0.6.3 was skipped
+as `incompatible-version` on a host that still runs it. The range now also accepts
+`>=0.3.0-rc.2 <0.4.0-0`, and the `@deepseek-ai/dsh-tools` peer range matches it.
+
+Checked against the running 0.3.0-rc.2 surfaces the plugin uses: `defineTool` and
+`ctx.tools.register` from `@deepseek-ai/dsh-tools`, `skills.register` from
+`@deepseek-ai/dsh-skill`, and the `resolve` / `processPath` / `stat` / `readText` /
+`writeText` filesystem seam with `sandboxPolicy.resolve`. No upgrade guide between
+0.2.1-rc.3 and 0.3.0-rc.2 changes those surfaces.
+
+### Fixed
+
+- `engines.dsh` and the `@deepseek-ai/dsh-tools` peer range now accept DSH
+  0.3.0-rc.2 (and later 0.3.x releases) while retaining the 0.2.x ranges.
+
 ## [0.6.3] — 2026-10-26
 
 A stdout-contract fix. **No routing verdict changed.**
@@ -619,7 +639,8 @@ open-source project.
 - `lib/docprobe.py`, a stdlib + PyMuPDF probe that degrades instead of crashing
   when PyMuPDF is absent, and always answers in JSON.
 
-[Unreleased]: https://github.com/Dantwz7/dsh-doc-router/compare/v0.6.3...HEAD
+[Unreleased]: https://github.com/Dantwz7/dsh-doc-router/compare/v0.6.4...HEAD
+[0.6.4]: https://github.com/Dantwz7/dsh-doc-router/compare/v0.6.3...v0.6.4
 [0.6.3]: https://github.com/Dantwz7/dsh-doc-router/compare/v0.6.2...v0.6.3
 [0.6.2]: https://github.com/Dantwz7/dsh-doc-router/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/Dantwz7/dsh-doc-router/compare/v0.6.0...v0.6.1
